@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPT-109 Assignment-2 Answers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        ul {
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ccc;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>BPT-109 Assignment-2 Answers</h1>
+
+    <!-- Question 1 -->
+    <h2>Question 1: Components of the CPU and Types of Main Memory</h2>
+    <h3>Three Main Functional Components of the CPU:</h3>
+    <ul>
+        <li><strong>Arithmetic Logic Unit (ALU):</strong> Performs all arithmetic operations (addition, subtraction, multiplication, division) and logical comparisons (AND, OR, NOT, greater than, equal to) on data.</li>
+        <li><strong>Control Unit (CU):</strong> Directs and coordinates all processor operations by fetching instructions from memory, decoding them, and sending control signals to the ALU, registers, and input/output devices.</li>
+        <li><strong>Registers:</strong> High-speed, temporary storage locations inside the CPU that hold data, instructions, and memory addresses currently being processed.</li>
+    </ul>
+    <h3>Four Types of Memory and Key Characteristics:</h3>
+    <ul>
+        <li><strong>RAM (Random Access Memory):</strong> Volatile primary memory that allows fast read and write operations; it temporarily holds active programs and data and loses its contents when power is switched off.</li>
+        <li><strong>ROM (Read-Only Memory):</strong> Non-volatile primary memory that permanently stores essential startup firmware (such as the BIOS/UEFI) and retains data even without power.</li>
+        <li><strong>Cache Memory:</strong> Ultra-fast, small-capacity volatile memory (typically SRAM) placed directly on or near the CPU die to store frequently accessed instructions and data, bridging the speed gap between the CPU and main RAM.</li>
+        <li><strong>Registers:</strong> The fastest and smallest storage units located directly inside the CPU core, operating at processor clock speed to hold immediate operands and execution states.</li>
+    </ul>
+
+    <hr>
+
+    <!-- Question 2 -->
+    <h2>Question 2: Fetch-Decode-Execute Instruction Cycle</h2>
+    <p>The instruction cycle is the continuous process by which a CPU retrieves a program instruction from main memory, determines what action is required, and carries it out.</p>
+    
+    <h3>1. Fetch Phase</h3>
+    <ul>
+        <li>The <strong>Program Counter (PC)</strong> holds the memory address of the next instruction to be executed.</li>
+        <li>The CPU copies this address from the PC into the <strong>Memory Address Register (MAR)</strong> and places it onto the address bus.</li>
+        <li>The <strong>Control Unit (CU)</strong> sends a memory read signal over the control bus. Main memory locates the instruction at that address and places it onto the data bus.</li>
+        <li>The instruction is loaded into the <strong>Memory Data Register (MDR)</strong> and then transferred into the <strong>Instruction Register (IR)</strong>.</li>
+        <li>The PC is incremented to point to the address of the next sequential instruction.</li>
+    </ul>
+
+    <h3>2. Decode Phase</h3>
+    <ul>
+        <li>The <strong>Control Unit (CU)</strong> examines the opcode (operation code) stored in the <strong>Instruction Register (IR)</strong>.</li>
+        <li>It interprets the instruction to determine the required operation and identifies the memory addresses or registers containing the required operands.</li>
+    </ul>
+
+    <h3>3. Execute Phase</h3>
+    <ul>
+        <li>If the instruction requires data from main memory, the operand's address is placed in the <strong>MAR</strong>, fetched via the data bus into the <strong>MDR</strong>, and routed to the <strong>ALU</strong> or a general-purpose register.</li>
+        <li>The <strong>CU</strong> sends timing and control signals to the <strong>Arithmetic Logic Unit (ALU)</strong> to perform the operation (e.g., adding a value from the MDR to the current value in the <strong>Accumulator (ACC)</strong>).</li>
+        <li>The resulting output is stored back into the <strong>Accumulator</strong> (or written back to a specified main memory location via the MDR and MAR).</li>
+        <li>The cycle repeats for the next instruction.</li>
+    </ul>
+
+    <hr>
+
+    <!-- Question 3 -->
+    <h2>Question 3: Deployment of Magnetic Disks and Magnetic Tape in a University Computer Centre</h2>
+    <p>In a university computer centre managing thousands of student profiles, attendance logs, fee records, and exam results, <strong>magnetic disks (HDDs)</strong> and <strong>magnetic tape</strong> serve complementary roles:</p>
+    <ul>
+        <li><strong>Live Student Records (Magnetic Disks / HDDs):</strong>
+            <ul>
+                <li><strong>Deployment:</strong> Enterprise-grade hard disk drives configured in a RAID array inside the central database server store active student databases.</li>
+                <li><strong>Operational Role:</strong> Because magnetic disks support <strong>direct (random) access</strong>, database queries—such as a student checking semester grades, a clerk updating fee payments, or faculty uploading attendance—retrieve or modify specific records in milliseconds without scanning unrelated data. High read/write throughput handles concurrent multi-user transactions throughout the day.</li>
+            </ul>
+        </li>
+        <li><strong>Periodic Backups (Magnetic Tape):</strong>
+            <ul>
+                <li><strong>Deployment:</strong> An automated LTO (Linear Tape-Open) magnetic tape drive or tape library is connected to the backup server.</li>
+                <li><strong>Operational Role:</strong> Because magnetic tape operates via <strong>sequential access</strong>, it is unsuitable for live queries but excels at continuous, high-speed streaming of large data blocks. At scheduled intervals (e.g., nightly incremental backups and semester-end full backups), the university database is written sequentially onto tape cartridges. Once written, cartridges are ejected, labelled, and stored in an off-site fireproof vault to protect institutional data against ransomware, hardware failure, or site disasters.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr>
+
+    <!-- Question 4 -->
+    <h2>Question 4: Sequential Access vs. Direct Access Storage Devices</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Sequential Access Devices (e.g., Magnetic Tape)</th>
+                <th>Direct Access Devices (e.g., Magnetic Disk, Optical Disk)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Data Retrieval Method</strong></td>
+                <td>Data is read or written strictly in a linear order from the beginning of the medium; preceding records must be passed over to reach a target record.</td>
+                <td>The read/write head or laser moves directly to the specific track and sector containing the target data without traversing intermediate records.</td>
+            </tr>
+            <tr>
+                <td><strong>Access Time</strong></td>
+                <td>Very high (seconds to minutes) due to physical winding and rewinding of the tape reel to reach the desired block.</td>
+                <td>Very low (milliseconds) because positioning requires only rapid head movement and disk rotation.</td>
+            </tr>
+            <tr>
+                <td><strong>Typical Applications</strong></td>
+                <td>Off-site archival storage, automated enterprise backups, cold data retention, and bulk data logging.</td>
+                <td>Operating system hosting, active databases, real-time transaction processing, application storage, and media playback.</td>
+            </tr>
+            <tr>
+                <td><strong>Cost per Unit of Storage</strong></td>
+                <td>Lowest cost per GB, making it economical for storing multi-terabyte or petabyte archives.</td>
+                <td>Moderate cost per GB (higher than tape, though significantly cheaper than solid-state memory).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!-- Question 5 -->
+    <h2>Question 5: Comparison of RAM (SRAM, DRAM) and ROM (PROM, EPROM, EEPROM)</h2>
+    <h3>Detailed Comparison:</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>RAM (SRAM & DRAM)</th>
+                <th>ROM (PROM, EPROM & EEPROM)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Volatility</strong></td>
+                <td><strong>Volatile:</strong> Retains data only while power is supplied; contents are lost upon shutdown.</td>
+                <td><strong>Non-volatile:</strong> Retains stored instructions permanently even when power is turned off.</td>
+            </tr>
+            <tr>
+                <td><strong>Speed</strong></td>
+                <td><strong>Very High:</strong> SRAM operates at nanosecond speeds (used for CPU cache); DRAM is slightly slower (used for main system memory) but much faster than secondary storage.</td>
+                <td><strong>Slower than RAM:</strong> Read speeds are slower than DRAM, and write/erase cycles (where supported) are significantly slower.</td>
+            </tr>
+            <tr>
+                <td><strong>Cost per GB</strong></td>
+                <td><strong>High:</strong> SRAM is extremely expensive per MB due to multi-transistor cell design; DRAM is moderately priced per GB.</td>
+                <td><strong>Low to Moderate:</strong> Inexpensive to manufacture in bulk for fixed firmware storage.</td>
+            </tr>
+            <tr>
+                <td><strong>Read/Write Capability</strong></td>
+                <td><strong>Read and Write:</strong> Supports continuous, rapid, byte-level reading and overwriting during normal operation.</td>
+                <td><strong>Primarily Read-Only:</strong><br>• <strong>PROM:</strong> Programmable once using a PROM programmer.<br>• <strong>EPROM:</strong> Erasable via ultraviolet (UV) light exposure and reprogrammable.<br>• <strong>EEPROM:</strong> Electrically erasable and reprogrammable byte-by-byte in-circuit (basis for modern BIOS/UEFI flash chips).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Roles During System Boot-up and Program Execution:</h3>
+    <ul>
+        <li><strong>System Boot-up:</strong> When power is turned on, RAM is completely empty. The CPU immediately reads startup instructions from <strong>ROM</strong> (specifically EEPROM/Flash housing the BIOS or UEFI). ROM executes the Power-On Self-Test (POST), initializes hardware controllers, locates the bootable drive, and loads the operating system kernel into <strong>DRAM</strong>.</li>
+        <li><strong>Program Execution:</strong> Once the OS is loaded, <strong>DRAM</strong> holds the active operating system, open applications, and working datasets so the CPU can read and modify variables rapidly. <strong>SRAM</strong> acts as L1/L2/L3 cache memory, feeding active loop instructions and hot data to the processor cores. ROM remains largely idle during normal execution unless low-level hardware firmware routines are invoked.</li>
+    </ul>
+
+    <hr>
+
+    <!-- Question 6 -->
+    <h2>Question 6: Assessment of Media for Long-Term Institutional Archiving</h2>
+    <p><strong>Verdict:</strong> A <strong>Magnetic Tape Library (LTO)</strong> is the most suitable medium for long-term archiving of institutional records, outperforming hard-disk arrays and optical discs across capacity, cost efficiency, and shelf longevity.</p>
+    
+    <h3>Comparative Assessment:</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Criterion</th>
+                <th>Magnetic Tape Library</th>
+                <th>Hard-Disk Array (RAID/NAS)</th>
+                <th>Optical Discs (CD/DVD/Blu-ray)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Storage Capacity</strong></td>
+                <td><strong>Highest:</strong> Modern LTO cartridges hold 12 TB to 18 TB+ native per cartridge, scaling to petabytes in automated libraries.</td>
+                <td><strong>High:</strong> Scales well across multiple drives (e.g., 4 TB–20 TB per HDD), though constrained by drive-bay density and continuous power/cooling needs.</td>
+                <td><strong>Lowest:</strong> Limited to ~700 MB (CD), 4.7–8.5 GB (DVD), or 25–100 GB (Blu-ray), requiring thousands of discs for institutional data.</td>
+            </tr>
+            <tr>
+                <td><strong>Cost per GB</strong></td>
+                <td><strong>Lowest:</strong> Cartridges offer the lowest cost per GB at scale and consume zero electricity when stored on shelves.</td>
+                <td><strong>Highest Total Cost:</strong> High upfront drive cost plus ongoing electricity, cooling, and drive-replacement expenses over decades.</td>
+                <td><strong>Moderate:</strong> Cheap per disc, but high cost per GB for large datasets due to low capacity and manual handling overhead.</td>
+            </tr>
+            <tr>
+                <td><strong>Durability & Longevity</strong></td>
+                <td><strong>15–30 Years:</strong> Rated for up to 30 years in climate-controlled storage; naturally air-gapped against cyberattacks and power surges.</td>
+                <td><strong>3–5 Years:</strong> Mechanical bearings, motors, and magnetic platters degrade continuously; vulnerable to bit rot, controller failure, and ransomware.</td>
+                <td><strong>10–20 Years (Archival Grade):</strong> Resistant to magnetic fields, but standard organic-dye discs suffer layer delamination and physical scratching.</td>
+            </tr>
+            <tr>
+                <td><strong>Data Retrieval Time</strong></td>
+                <td><strong>Slow (Minutes):</strong> Requires robotic loading and sequential tape winding to locate archived files.</td>
+                <td><strong>Fast (Milliseconds):</strong> Immediate online access over the network.</td>
+                <td><strong>Moderate (Seconds):</strong> Requires locating and loading the physical disc, followed by direct laser seek.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Justification:</strong> Institutional records (such as student transcripts, audit logs, and legal documents) are written once, retained for decades, and accessed infrequently. A <strong>RAID/NAS</strong> setup is designed for active, high-availability storage rather than cold archiving; keeping spinning disks powered for 15–20 years incurs high energy costs and repeated hardware replacements. <strong>Optical discs</strong> lack the storage density required for modern multi-terabyte institutional repositories. A <strong>magnetic tape library</strong> provides the lowest cost per GB, highest storage density, a 30-year archival lifespan, and offline air-gapped security, making slower retrieval times an acceptable trade-off for archival workloads.</p>
+
+    <hr>
+
+    <!-- Question 7 -->
+    <h2>Question 7: Critique of "Increasing CPU Clock Speed Alone Improves Performance"</h2>
+    <p>The statement that increasing CPU clock speed alone is the best way to improve computer performance is <strong>technically flawed</strong>. While clock speed (measured in GHz) determines how many basic cycles a core executes per second, overall throughput depends equally on eliminating data bottlenecks and executing work in parallel:</p>
+    <ul>
+        <li><strong>Cache Memory Size:</strong> Main RAM is orders of magnitude slower than the CPU. If a processor has a high clock speed but a small cache, it frequently experiences <em>cache misses</em> and sits idle (stalled) waiting for data to arrive from RAM. Larger L1, L2, and L3 caches keep frequently used instructions close to the execution units, keeping a high-clocked CPU fed.</li>
+        <li><strong>Word Length (Architecture Width):</strong> Word length (e.g., 64-bit vs. 32-bit) defines the size of data chunks the CPU processes in a single operation and the maximum memory address space it can access. A wider word length allows larger integers, higher-precision calculations, and larger memory addresses to be handled in one clock cycle rather than splitting them across multiple cycles.</li>
+        <li><strong>Number of Cores:</strong> Increasing clock speed hits severe physical limits—specifically exponential heat generation and power consumption (the "power wall"). Modern workloads (operating systems, browsers, compilers, databases) run dozens of threads simultaneously. Multiple cores execute independent threads concurrently, delivering far greater real-world throughput than pushing a single core to extreme frequencies.</li>
+        <li><strong>Main Memory (RAM) Capacity:</strong> If main memory is too small for active applications, the operating system resorts to <em>paging/swapping</em> data onto secondary storage (SSD/HDD). Because storage access is thousands of times slower than RAM, insufficient RAM cripples overall system responsiveness regardless of how fast the CPU clock runs.</li>
+    </ul>
+
+    <hr>
+
+    <!-- Question 8 -->
+    <h2>Question 8: Balanced System Design for a 60-Student College Computer Lab</h2>
+    <p>To serve 60 students (typical academic workloads: programming IDEs, office suites, web browsers, database tools, and lightweight virtualization) within a limited college budget, the optimal architecture pairs <strong>cost-effective, uniform client workstations</strong> with a <strong>centralized lab server for storage and backups</strong>.</p>
+
+    <h3>1. Student Workstation Specification (60 Units)</h3>
+    <ul>
+        <li><strong>CPU:</strong> Mid-range 6-core / 12-thread processor (e.g., Intel Core i5 12th/13th Gen or AMD Ryzen 5 5600/7600, 64-bit, ~3.5–4.4 GHz boost) with integrated graphics.<br><em>Justification:</em> 6 cores smoothly handle an IDE, compiler, browser tabs, and background OS tasks simultaneously without paying for expensive discrete GPUs or high-end workstation chips.</li>
+        <li><strong>Main Memory & Cache:</strong> 16 GB DDR4/DDR5 RAM (dual-channel 2 × 8 GB) paired with at least 16 MB–32 MB of on-chip L3 cache.<br><em>Justification:</em> 8 GB bottlenecks modern compilers and browsers, causing disk swapping; 16 GB provides ample headroom for lab software, while dual-channel configuration doubles memory bandwidth to keep the CPU cache fed.</li>
+        <li><strong>Primary Storage:</strong> 512 GB NVMe M.2 SSD per workstation.<br><em>Justification:</em> NVMe SSDs deliver fast OS boot times (under 15 seconds) and instant application launches, eliminating lab time wasted waiting on mechanical drives, while 512 GB keeps unit costs low.</li>
+    </ul>
+
+    <h3>2. Centralized Lab Storage & Backup Solution (1 Server Unit)</h3>
+    <ul>
+        <li><strong>Primary Shared Storage (NAS / Lab Server):</strong> 1 Entry-level Tower/Rack Server equipped with <strong>4 × 4 TB Enterprise SATA HDDs in RAID 5</strong> (providing <strong>12 TB usable capacity</strong> with single-drive fault tolerance) connected over the lab's Gigabit Ethernet LAN.<br><em>Justification:</em> Student home directories, assignment submissions, and shared software repositories are stored centrally on the NAS rather than expanding every client SSD. RAID 5 balances cost efficiency with protection against a single disk failure.</li>
+        <li><strong>Backup / Mass Storage Solution:</strong> An external <strong>LTO-8/LTO-9 Magnetic Tape Drive</strong> (12 TB–18 TB native per cartridge) or rotated external mass-storage drive set for scheduled off-site backups.<br><em>Justification:</em> Automated nightly incremental and weekly full backups of the 12 TB NAS array onto magnetic tape cartridges protect student projects and lab configurations against accidental deletion, hardware failure, or malware at the lowest cost per GB.</li>
+    </ul>
+
+    <h3>3. Budget & Architectural Synergy</h3>
+    <p>Keeping heavy capacity and redundancy centralized in one RAID 5 server and tape backup unit avoids multiplying high storage costs across 60 individual PCs. Meanwhile, investing workstation budget into 6-core CPUs, 16 GB dual-channel RAM, and fast 512 GB NVMe boot drives ensures responsive, uniform performance at every student desk.</p>
+
+</body>
+</html>
